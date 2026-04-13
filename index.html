@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>العلاقة بين النحو العربي والنحو اليوناني</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--primary:#1a3a5c;--secondary:#2d6a9f;--accent:#e8a020;--accent2:#c0392b;--success:#27ae60;--error:#e74c3c;
+--bg1:#f0f4f8;--bg2:#ffffff;--bg3:#e8f0fe;--card-shadow:0 4px 20px rgba(0,0,0,0.1);
+--radius:16px;--radius-sm:10px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg1);color:var(--primary);direction:rtl;overflow-x:hidden}
+.hero{min-height:100vh;background:linear-gradient(135deg,#0f2944 0%,#1a3a5c 40%,#2d6a9f 70%,#1a5276 100%);display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:2rem}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:900px}
+.hero-badge{display:inline-block;background:rgba(232,160,32,0.2);border:1px solid rgba(232,160,32,0.5);color:#f0c040;padding:.5rem 1.5rem;border-radius:50px;font-size:.95rem;margin-bottom:1.5rem;letter-spacing:.05em}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);color:#fff;font-weight:900;line-height:1.3;margin-bottom:1rem;font-family:'Amiri',serif}
+.hero h1 span{color:var(--accent)}
+.hero p{font-size:clamp(1rem,2.5vw,1.3rem);color:rgba(255,255,255,0.8);max-width:700px;margin:0 auto 2rem;line-height:1.8}
+.hero-stats{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-top:2.5rem}
+.hero-stat{background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.15);border-radius:var(--radius);padding:1rem 1.5rem;text-align:center}
+.hero-stat .num{font-size:2rem;font-weight:900;color:var(--accent);display:block}
+.hero-stat .lbl{font-size:.85rem;color:rgba(255,255,255,0.7)}
+.scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:rgba(255,255,255,0.5);font-size:.8rem;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+.arrow-down{width:24px;height:24px;border-right:2px solid rgba(255,255,255,0.5);border-bottom:2px solid rgba(255,255,255,0.5);transform:rotate(45deg)}
+.section{padding:5rem 1.5rem;max-width:1100px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:3rem}
+.section-header h2{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:900;color:var(--primary);margin-bottom:.75rem;font-family:'Amiri',serif}
+.section-header h2 span{color:var(--secondary)}
+.section-header p{color:#666;font-size:1.05rem;max-width:600px;margin:0 auto}
+.divider{width:60px;height:4px;background:linear-gradient(90deg,var(--accent),var(--secondary));border-radius:2px;margin:1rem auto}
+.lesson-grid{display:grid;gap:1.5rem}
+.lesson-card{background:var(--bg2);border-radius:var(--radius);box-shadow:var(--card-shadow);padding:2rem;border-right:5px solid var(--secondary);opacity:0;transform:translateY(50px);transition:box-shadow .3s,transform .3s}
+.lesson-card:hover{box-shadow:0 8px 30px rgba(0,0,0,0.15);transform:translateY(-3px)}
+.lesson-card:nth-child(2){border-color:var(--accent)}
+.lesson-card:nth-child(3){border-color:#8e44ad}
+.lesson-card:nth-child(4){border-color:#27ae60}
+.lesson-card:nth-child(5){border-color:#c0392b}
+.lesson-card:nth-child(6){border-color:#16a085}
+.lesson-card:nth-child(7){border-color:#d35400}
+.card-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
+.card-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;background:linear-gradient(135deg,#e8f0fe,#c5d8ff)}
+.lesson-card:nth-child(2) .card-icon{background:linear-gradient(135deg,#fef9e7,#fdebd0)}
+.lesson-card:nth-child(3) .card-icon{background:linear-gradient(135deg,#f5eef8,#e8daef)}
+.lesson-card:nth-child(4) .card-icon{background:linear-gradient(135deg,#eafaf1,#d5f5e3)}
+.lesson-card:nth-child(5) .card-icon{background:linear-gradient(135deg,#fdedec,#fad7d5)}
+.lesson-card:nth-child(6) .card-icon{background:linear-gradient(135deg,#e8f8f5,#d0ece7)}
+.lesson-card:nth-child(7) .card-icon{background:linear-gradient(135deg,#fdf2e9,#fde5cc)}
+.card-title{font-size:1.2rem;font-weight:700;color:var(--primary)}
+.card-subtitle{font-size:.85rem;color:#888;margin-top:.2rem}
+.card-body{font-size:1rem;line-height:1.9;color:#444}
+.card-body ul{padding-right:1.2rem;margin-top:.8rem}
+.card-body li{margin-bottom:.5rem}
+.card-body strong{color:var(--secondary)}
+.tag{display:inline-block;padding:.3rem .8rem;border-radius:50px;font-size:.8rem;font-weight:600;margin:.2rem}
+.tag-blue{background:#e8f0fe;color:#1a5276}
+.tag-amber{background:#fef9e7;color:#7d6608}
+.tag-green{background:#eafaf1;color:#1e8449}
+.tag-red{background:#fdedec;color:#922b21}
+.tag-purple{background:#f5eef8;color:#7d3c98}
+.quiz-section{background:linear-gradient(135deg,#0f2944,#1a3a5c);padding:5rem 1.5rem}
+.quiz-inner{max-width:900px;margin:0 auto}
+.quiz-header{text-align:center;margin-bottom:3rem}
+.quiz-header h2{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:900;color:#fff;margin-bottom:.75rem;font-family:'Amiri',serif}
+.quiz-header p{color:rgba(255,255,255,0.7);font-size:1.05rem}
+.quiz-progress{background:rgba(255,255,255,0.1);border-radius:50px;height:8px;margin-bottom:2rem;overflow:hidden}
+.quiz-progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),#f39c12);border-radius:50px;transition:width .5s ease;width:0%}
+.quiz-score-display{text-align:center;color:rgba(255,255,255,0.8);font-size:1rem;margin-bottom:2rem}
+.quiz-score-display span{color:var(--accent);font-weight:700;font-size:1.2rem}
+.question-card{background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius);padding:2rem;margin-bottom:2rem;opacity:0;transform:translateX(30px)}
+.question-num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:var(--accent);color:#fff;border-radius:50%;font-weight:700;font-size:1rem;margin-bottom:1rem}
+.question-text{font-size:1.1rem;font-weight:600;color:#fff;margin-bottom:1.5rem;line-height:1.7}
+.choices{display:grid;gap:.75rem}
+.choice-btn{background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.15);border-radius:var(--radius-sm);padding:1rem 1.25rem;text-align:right;cursor:pointer;color:rgba(255,255,255,0.9);font-size:1rem;font-family:'Cairo',sans-serif;transition:all .25s;display:flex;align-items:center;gap:.75rem;width:100%}
+.choice-btn:hover:not(:disabled){background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.35);transform:translateX(-4px)}
+.choice-btn:disabled{cursor:not-allowed}
+.choice-label{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:.9rem}
+.choice-btn.correct{background:rgba(39,174,96,0.25);border-color:#27ae60;animation:pulse-green .4s ease}
+.choice-btn.wrong{background:rgba(231,76,60,0.25);border-color:#e74c3c;animation:shake .3s ease}
+.choice-btn.correct .choice-label{background:#27ae60;color:#fff}
+.choice-btn.wrong .choice-label{background:#e74c3c;color:#fff}
+@keyframes pulse-green{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.result-bubble{margin-top:1rem;padding:.75rem 1rem;border-radius:var(--radius-sm);font-size:.95rem;font-weight:600;display:none;animation:fade-in .4s ease}
+@keyframes fade-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.result-bubble.show{display:block}
+.result-bubble.correct-msg{background:rgba(39,174,96,0.2);color:#6ddd9c;border:1px solid rgba(39,174,96,0.3)}
+.result-bubble.wrong-msg{background:rgba(231,76,60,0.2);color:#ff8a80;border:1px solid rgba(231,76,60,0.3)}
+.result-bubble .correct-answer{color:#f0c040;font-weight:700}
+.final-result{text-align:center;padding:2rem;background:rgba(255,255,255,0.05);border-radius:var(--radius);border:1px solid rgba(255,255,255,0.1);display:none;animation:fade-in .6s ease}
+.final-result.show{display:block}
+.final-result .score-circle{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#e67e22);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:2rem;font-weight:900;color:#fff}
+.final-result .score-circle small{font-size:.9rem;font-weight:400}
+.final-result h3{color:#fff;font-size:1.5rem;margin-bottom:.75rem}
+.final-result p{color:rgba(255,255,255,0.7);font-size:1rem;margin-bottom:1.5rem}
+.btn-reset{background:var(--accent);color:#fff;border:none;padding:1rem 2.5rem;border-radius:50px;font-size:1rem;font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer;transition:all .25s}
+.btn-reset:hover{background:#d4900e;transform:translateY(-2px)}
+.summary-section{padding:5rem 1.5rem;background:var(--bg2)}
+.summary-inner{max-width:1000px;margin:0 auto}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin-top:2rem}
+.summary-card{background:var(--bg1);border-radius:var(--radius);padding:1.5rem;text-align:center;opacity:0;transform:translateY(30px)}
+.summary-card .s-icon{font-size:2.5rem;margin-bottom:1rem}
+.summary-card h3{font-size:1.1rem;font-weight:700;color:var(--primary);margin-bottom:.5rem}
+.summary-card p{font-size:.9rem;color:#666;line-height:1.7}
+footer{background:var(--primary);color:rgba(255,255,255,0.7);text-align:center;padding:2rem;font-size:.9rem}
+footer strong{color:var(--accent)}
+.fade-in-up{opacity:0;transform:translateY(40px)}
+@media(max-width:768px){
+.section{padding:3rem 1rem}
+.lesson-card{padding:1.5rem}
+.hero-stats{gap:1rem}
+.question-card{padding:1.5rem}
+}
+.nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(15,41,68,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.1);padding:.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.nav-title{color:#fff;font-weight:700;font-size:1rem}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:.9rem;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+@media(max-width:600px){.nav-links{display:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="nav-title">📚 النحو العربي</span>
+  <div class="nav-links">
+    <a href="#lessons">الدروس</a>
+    <a href="#quiz">الأسئلة</a>
+    <a href="#summary">الخلاصة</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">دراسات لغوية — المستشرقون والنحو العربي</div>
+    <h1>العلاقة بين <span>النحو العربي</span><br>والنحو اليوناني</h1>
+    <p>رحلة علمية في آراء المستشرقين والباحثين حول أصالة النحو العربي ومدى تأثره بالثقافات الأجنبية</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">7</span><span class="lbl">محاور رئيسية</span></div>
+      <div class="hero-stat"><span class="num">8</span><span class="lbl">أسئلة مراجعة</span></div>
+      <div class="hero-stat"><span class="num">5+</span><span class="lbl">علماء مستشرقون</span></div>
+    </div>
+  </div>
+  <div class="scroll-indicator"><div class="arrow-down"></div>ابدأ التعلم</div>
+</section>
+
+<div id="lessons">
+<div class="section">
+  <div class="section-header fade-in-up">
+    <h2>محاور <span>الدرس</span></h2>
+    <div class="divider"></div>
+    <p>تعرّف على آراء كبار المستشرقين والباحثين في مسألة العلاقة بين النحو العربي والنحو اليوناني</p>
+  </div>
+
+  <div class="lesson-grid">
+
+    <div class="lesson-card">
+      <div class="card-header">
+        <div class="card-icon">🔬</div>
+        <div><div class="card-title">رأي فيشر حول استقلال النحو العربي</div><div class="card-subtitle">Fischer — الموقف المستقل</div></div>
+      </div>
+      <div class="card-body">
+        <p>يرى المستشرق <strong>فيشر (Fischer)</strong> أن النحو العربي نشأ نشأة مستقلة تماماً دون أي تأثير خارجي يُذكر، ويستند في ذلك إلى طبيعة البيئة اللغوية العربية ومسار تطورها الداخلي.</p>
+        <ul>
+          <li>النحو العربي <strong>لم يتأثر</strong> باليونانية أو السريانية في نشأته الأولى</li>
+          <li>يرى أن الخليل بن أحمد يمثل <strong>نهاية مرحلة التأثر</strong> لا بدايتها</li>
+          <li>يعكس هذا الرأي قناعة بأصالة الفكر النحوي العربي واستقلاليته</li>
+        </ul>
+        <div style="margin-top:1rem">
+          <span class="tag tag-blue">استقلالية النحو</span>
+          <span class="tag tag-amber">الخليل بن أحمد</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="card-header">
+        <div class="card-icon">⚖️</div>
+        <div><div class="card-title">أدلة فيشر وانتقاداتها</div><div class="card-subtitle">نقد المصادر والحجج</div></div>
+      </div>
+      <div class="card-body">
+        <p>اعتمد <strong>فيشر</strong> في إثبات موقفه على كتاب <em>مفاتيح العلوم</em> للخوارزمي، غير أن هذا الاستدلال تعرّض لانتقادات علمية جوهرية:</p>
+        <ul>
+          <li>كتاب <strong>مفاتيح العلوم</strong> أُلِّف في مرحلة لاحقة لازدهار العلوم الإسلامية</li>
+          <li>لا يمكن الاستناد إليه دليلاً على النشأة الأولى للنحو العربي</li>
+          <li>التوثيق التاريخي يستلزم مصادر <strong>أقدم عهداً</strong> وأقرب إلى الحقبة المدروسة</li>
+        </ul>
+        <div style="margin-top:1rem">
+          <span class="tag tag-red">انتقاد المصادر</span>
+          <span class="tag tag-amber">مفاتيح العلوم</span>
+          <span class="tag tag-blue">الخوارزمي</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="card-header">
+        <div class="card-icon">📜</div>
+        <div><div class="card-title">موقف أنيس فريحة</div><div class="card-subtitle">التأثير السرياني</div></div>
+      </div>
+      <div class="card-body">
+        <p>يقدم <strong>أنيس فريحة</strong> رأياً مغايراً، إذ يستدل بوجود مصطلحات سريانية متطابقة مع المصطلحات النحوية العربية دليلاً على تأثر النحو العربي بالنحو السرياني.</p>
+        <p style="margin-top:.8rem">يقسّم فريحة المصطلحات إلى <strong>ثلاثة أقسام</strong>:</p>
+        <ul>
+          <li><strong>القسم الأول:</strong> مصطلحات عربية أصيلة</li>
+          <li><strong>القسم الثاني:</strong> مصطلحات مترجمة عن السريانية</li>
+          <li><strong>القسم الثالث:</strong> مصطلحات مشتركة بين اللغتين</li>
+        </ul>
+        <div style="margin-top:1rem">
+          <span class="tag tag-purple">أنيس فريحة</span>
+          <span class="tag tag-blue">التأثير السرياني</span>
+          <span class="tag tag-green">المصطلحات النحوية</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="card-header">
+        <div class="card-icon">🧠</div>
+        <div><div class="card-title">رأي عمايرة</div><div class="card-subtitle">الحذر العلمي والموضوعية</div></div>
+      </div>
+      <div class="card-body">
+        <p>يتبنى الباحث <strong>عمايرة</strong> موقفاً أكثر حيادية وعلمية، إذ يدحض حجة المكان التي يتكئ عليها بعض المستشرقين لإثبات التأثير، ويستند إلى منطق لغوي دقيق:</p>
+        <ul>
+          <li>لو أخذ النحاة العرب المصطلح من غيرهم <strong>لسمّوه باسم المصدر الذي أخذوه منه</strong></li>
+          <li>هذا المنطق يفنّد فكرة الاقتباس الأعمى عن الثقافات الأخرى</li>
+          <li>يرى <strong>عمايرة</strong> أنه لا يوجد دليل قاطع يحسم مسألة التأثر</li>
+        </ul>
+        <div style="margin-top:1rem">
+          <span class="tag tag-green">عمايرة</span>
+          <span class="tag tag-red">دحض حجة المكان</span>
+          <span class="tag tag-blue">الحياد العلمي</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="card-header">
+        <div class="card-icon">🌍</div>
+        <div><div class="card-title">آراء المستشرقين</div><div class="card-subtitle">بريتوريوس وفرانس وفايس</div></div>
+      </div>
+      <div class="card-body">
+        <p>تتباين مواقف المستشرقين الغربيين بشكل لافت حول هذه المسألة:</p>
+        <ul>
+          <li><strong>بريتوريوس (Praetorius):</strong> يرى أن مفهوم <em>"العمل"</em> النحوي مأخوذ من الروم عبر النحو اللاتيني</li>
+          <li><strong>فرانس (France):</strong> يستند إلى أوجه الشبه بين المصطلحين العربي واللاتيني <em>"Terminus"</em> ومصطلح <em>"حرف"</em></li>
+          <li><strong>فايس (Weis):</strong> ينفي دعوى بريتوريوس ويؤكد أن مفهوم العمل موجود في النحو العربي قبل أي تأثير لاتيني</li>
+        </ul>
+        <div style="margin-top:1rem">
+          <span class="tag tag-purple">بريتوريوس</span>
+          <span class="tag tag-amber">فرانس</span>
+          <span class="tag tag-blue">فايس</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="card-header">
+        <div class="card-icon">🔍</div>
+        <div><div class="card-title">نقد طلمون</div><div class="card-subtitle">Talmón — الموقف الناقد</div></div>
+      </div>
+      <div class="card-body">
+        <p>يقدم <strong>طلمون (Talmón)</strong> نقداً علمياً رصيناً، يعترض فيه على ادعاءات المستشرقين المتعلقة بالتأثير اليوناني والسرياني على النحو العربي:</p>
+        <ul>
+          <li>ينكر وجود أي تأثير خارجي على النحو العربي كما وصل إلينا عبر <strong>كتاب سيبويه</strong></li>
+          <li>يؤكد أن النحو العربي تأثّر بالعبرية والسريانية لكن هذا التأثير يعود إلى <strong>القرن السادس الميلادي</strong></li>
+          <li>يستبعد جذرياً أي دور يوناني مباشر في تشكيل النحو العربي</li>
+        </ul>
+        <div style="margin-top:1rem">
+          <span class="tag tag-blue">طلمون</span>
+          <span class="tag tag-green">كتاب سيبويه</span>
+          <span class="tag tag-red">نفي التأثير اليوناني</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="card-header">
+        <div class="card-icon">✨</div>
+        <div><div class="card-title">خلاصة حول أصالة النحو العربي</div><div class="card-subtitle">الموقف الجامع</div></div>
+      </div>
+      <div class="card-body">
+        <p>بعد استعراض آراء المستشرقين والباحثين، يمكن استخلاص الموقف التالي:</p>
+        <ul>
+          <li>المسألة لا تزال <strong>محل جدل أكاديمي</strong> حقيقي دون حسم نهائي</li>
+          <li>الفريق الأول (كفيشر وطلمون) يؤكد <strong>أصالة النحو العربي</strong> واستقلاليته</li>
+          <li>الفريق الثاني (كفريحة وبريتوريوس) يرى وجود <strong>تأثيرات خارجية</strong> في مرحلة التدوين</li>
+          <li>الأدلة المقدمة من الطرفين تحتاج إلى <strong>مزيد من التحقق</strong> والدراسة المعمقة</li>
+          <li>يبقى كتاب <strong>سيبويه</strong> المرجع الجامع الذي ينبغي العودة إليه لفهم أصول النحو العربي</li>
+        </ul>
+        <div style="margin-top:1rem">
+          <span class="tag tag-green">الأصالة</span>
+          <span class="tag tag-amber">الجدل الأكاديمي</span>
+          <span class="tag tag-blue">كتاب سيبويه</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<div id="quiz">
+<div class="quiz-section">
+  <div class="quiz-inner">
+    <div class="quiz-header">
+      <h2>أسئلة المراجعة</h2>
+      <div class="divider"></div>
+      <p>اختبر فهمك للمادة العلمية — اختر الإجابة الصحيحة لكل سؤال</p>
+    </div>
+    <div class="quiz-progress"><div class="quiz-progress-bar" id="progressBar"></div></div>
+    <div class="quiz-score-display">النتيجة: <span id="scoreDisplay">0</span> / <span id="totalDisplay">8</span></div>
+
+    <div id="questionsContainer"></div>
+    <div class="final-result" id="finalResult">
+      <div class="score-circle" id="finalScoreCircle"><span id="finalNum">0</span><small>/ 8</small></div>
+      <h3 id="finalMsg"></h3>
+      <p id="finalDesc"></p>
+      <button class="btn-reset" onclick="resetQuiz()">إعادة الاختبار</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="summary">
+<div class="summary-section">
+  <div class="summary-inner">
+    <div class="section-header fade-in-up">
+      <h2>نقاط <span>الذاكرة</span></h2>
+      <div class="divider"></div>
+      <p>أبرز ما يجب حفظه واستيعابه من هذا الدرس</p>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-card"><div class="s-icon">🏛️</div><h3>فيشر</h3><p>نشأ النحو العربي مستقلاً — والخليل يمثل نهاية مرحلة التأثر</p></div>
+      <div class="summary-card"><div class="s-icon">📖</div><h3>أنيس فريحة</h3><p>ثلاثة أقسام للمصطلحات — والسريانية كانت المصدر الرئيسي للتأثير</p></div>
+      <div class="summary-card"><div class="s-icon">💡</div><h3>عمايرة</h3><p>لو اقتبسوا لسمّوه باسم المصدر — لا دليل قاطع على التأثر</p></div>
+      <div class="summary-card"><div class="s-icon">🔎</div><h3>بريتوريوس وفايس</h3><p>جدل حول مفهوم "العمل" — فايس أبطل ادعاء التأثير اللاتيني</p></div>
+      <div class="summary-card"><div class="s-icon">⚡</div><h3>طلمون</h3><p>ينفي التأثير اليوناني المباشر — ويؤكد أصالة كتاب سيبويه</p></div>
+      <div class="summary-card"><div class="s-icon">🌟</div><h3>الخلاصة</h3><p>المسألة لا تزال مفتوحة أكاديمياً — والبحث العلمي مستمر</p></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer>
+  <p>مادة دراسية معدّة بناءً على كتاب <strong>المستشرقون ونظرياتهم في نشأة الدراسات اللغوية</strong></p>
+  <p style="margin-top:.5rem;font-size:.8rem">د. إسماعيل أحمد عمايرة — قسم اللغة العربية، الجامعة الأردنية</p>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.from(".hero-content > *", {
+  opacity: 0, y: 40, duration: 1, stagger: 0.2, ease: "power3.out", delay: 0.3
+});
+
+document.querySelectorAll(".fade-in-up").forEach(el => {
+  gsap.to(el, {
+    opacity: 1, y: 0, duration: 0.8, ease: "power3.out",
+    scrollTrigger: { trigger: el, start: "top 85%" }
+  });
+});
+
+document.querySelectorAll(".lesson-card").forEach((card, i) => {
+  gsap.to(card, {
+    opacity: 1, y: 0, duration: 0.7, ease: "power3.out", delay: i * 0.1,
+    scrollTrigger: { trigger: card, start: "top 88%" }
+  });
+});
+
+document.querySelectorAll(".summary-card").forEach((card, i) => {
+  gsap.to(card, {
+    opacity: 1, y: 0, duration: 0.6, ease: "power3.out", delay: i * 0.1,
+    scrollTrigger: { trigger: card, start: "top 88%" }
+  });
+});
+
+const questions = [
+  {
+    q: "ماذا يقول فيشر عن العلاقة بين النحو العربي والنحو اليوناني؟",
+    choices: ["ينكر وجود أي علاقة","يجعل الخليل نهاية التأثر","النحو العربي نشأ مستقلاً","تأثر جزئي","اقتباس مباشر"],
+    correct: 2
+  },
+  {
+    q: "لماذا انتُقد اعتماد فيشر على مفاتيح العلوم؟",
+    choices: ["الكتاب مفقود","الخوارزمي ليس نحوياً","أُلِّف بعد ازدهار العلوم","مجهول المؤلف","ناقص"],
+    correct: 2
+  },
+  {
+    q: "إلى كم قسم يقسّم فريحة المصطلحات؟",
+    choices: ["أربعة","ثلاثة","خمسة","اثنان","ستة"],
+    correct: 1
+  },
+  {
+    q: "بماذا استدل أنيس فريحة على التأثير الخارجي؟",
+    choices: ["المصطلحات السريانية","مخطوطات يونانية","تطابق الإعراب","ترجمة سيبويه","آراء المستشرقين"],
+    correct: 0
+  },
+  {
+    q: "كيف دحض عمايرة فكرة المكان؟",
+    choices: ["لم تُستخدم الكلمة","لو أخذوا لسمّوه باسم الأثر","اختلاف اللغة","اختلاف النحو","لا دليل"],
+    correct: 1
+  },
+  {
+    q: "ما رأي بريتوريوس في مصدر مفهوم العمل النحوي؟",
+    choices: ["تأثر بالنحو اللاتيني","العمل اخترعه الروم","لا تشابه","اقتباس مباشر","ترجمة حرفية"],
+    correct: 0
+  },
+  {
+    q: "بماذا أبطل فايس زعم بريتوريوس؟",
+    choices: ["مفهوم العمل ظهر متأخراً","العمل يعني السحر","اختلاف اللغة","لا دليل","خطأ تاريخي"],
+    correct: 0
+  },
+  {
+    q: "ماذا يرى عمايرة عن التأثر بشكل عام؟",
+    choices: ["يؤكده","ينفيه كلياً","لا دليل قاطع","حقيقة تاريخية","اقتباس"],
+    correct: 2
+  }
+];
+
+const labels = ["أ","ب","ج","د","هـ"];
+let answered = {};
+let score = 0;
+
+function renderQuestions() {
+  const container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+  document.getElementById("totalDisplay").textContent = questions.length;
+  questions.forEach((q, qi) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+    card.id = "qcard-" + qi;
+    let choicesHTML = q.choices.map((c, ci) =>
+      `<button class="choice-btn" id="btn-${qi}-${ci}" onclick="handleAnswer(${qi},${ci})">
+        <span class="choice-label">${labels[ci]}</span>
+        <span>${c}</span>
+      </button>`
+    ).join("");
+    card.innerHTML = `
+      <div class="question-num">${qi + 1}</div>
+      <div class="question-text">${q.q}</div>
+      <div class="choices">${choicesHTML}</div>
+      <div class="result-bubble" id="result-${qi}"></div>
+    `;
+    container.appendChild(card);
+    gsap.to(card, {
+      opacity: 1, x: 0, duration: 0.6, ease: "power3.out", delay: qi * 0.1,
+      scrollTrigger: { trigger: card, start: "top 88%" }
+    });
+  });
+}
+
+function handleAnswer(qi, ci) {
+  if (answered[qi]) return;
+  answered[qi] = ci;
+  const q = questions[qi];
+  const isCorrect = ci === q.correct;
+  if (isCorrect) score++;
+  document.getElementById("scoreDisplay").textContent = score;
+  const progress = (Object.keys(answered).length / questions.length) * 100;
+  document.getElementById("progressBar").style.width = progress + "%";
+
+  const allBtns = document.querySelectorAll(`[id^="btn-${qi}-"]`);
+  allBtns.forEach(b => b.disabled = true);
+
+  const chosenBtn = document.getElementById(`btn-${qi}-${ci}`);
+  const correctBtn = document.getElementById(`btn-${qi}-${q.correct}`);
+
+  if (isCorrect) {
+    chosenBtn.classList.add("correct");
+  } else {
+    chosenBtn.classList.add("wrong");
+    correctBtn.classList.add("correct");
+  }
+
+  const bubble = document.getElementById(`result-${qi}`);
+  bubble.classList.add("show");
+  if (isCorrect) {
+    bubble.className = "result-bubble show correct-msg";
+    bubble.innerHTML = "✅ إجابة صحيحة! أحسنت";
+  } else {
+    bubble.className = "result-bubble show wrong-msg";
+    bubble.innerHTML = `❌ إجابة خاطئة — <span class="correct-answer">الجواب الصحيح: ${q.choices[q.correct]}</span>`;
+  }
+
+  if (Object.keys(answered).length === questions.length) {
+    setTimeout(showFinalResult, 800);
+  }
+}
+
+function showFinalResult() {
+  const fr = document.getElementById("finalResult");
+  fr.classList.add("show");
+  document.getElementById("finalNum").textContent = score;
+  const pct = score / questions.length;
+  let msg, desc;
+  if (pct === 1) { msg = "ممتاز! نتيجة مثالية 🌟"; desc = "أتقنت المادة بشكل كامل، واضح أنك درست بتمعن وعمق."; }
+  else if (pct >= 0.75) { msg = "جيد جداً! أداء رائع 👏"; desc = "أجبت على معظم الأسئلة بصواب، مع مراجعة بسيطة ستصل للكمال."; }
+  else if (pct >= 0.5) { msg = "جيد — استمر في المراجعة 📚"; desc = "لديك أساس جيد، راجع المحاور التي أخطأت فيها لتعزيز فهمك."; }
+  else { msg = "يحتاج مزيداً من الدراسة 💪"; desc = "لا تيأس! راجع الدروس مجدداً ثم أعد الاختبار للوصول لنتيجة أفضل."; }
+  document.getElementById("finalMsg").textContent = msg;
+  document.getElementById("finalDesc").textContent = desc;
+  fr.scrollIntoView({ behavior: "smooth", block: "center" });
+  gsap.from(fr, { scale: 0.8, opacity: 0, duration: 0.6, ease: "back.out(1.7)" });
+}
+
+function resetQuiz() {
+  answered = {};
+  score = 0;
+  document.getElementById("scoreDisplay").textContent = 0;
+  document.getElementById("progressBar").style.width = "0%";
+  document.getElementById("finalResult").classList.remove("show");
+  renderQuestions();
+  document.getElementById("quiz").scrollIntoView({ behavior: "smooth" });
+}
+
+renderQuestions();
+</script>
+</body>
+</html>
